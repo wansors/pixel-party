@@ -638,6 +638,12 @@
         "blurb": "One tricky hole of mini golf: bank off the walls, ride the slopes, dodge the sand and the water. Fewest strokes wins.",
         "controls": "Drag back & let go · ← → / A D aim · ↑ ↓ / W S power · SPACE putt",
         "tagline": "It’s all in the wrist. And the walls."
+      },
+      "burrito-rush": {
+        "name": "Burrito Rush",
+        "blurb": "Run the burrito counter: grill the fillings without burning them, add the toppings each order wants and serve it fast. The queue never stops.",
+        "controls": "1 2 3 grill · Q W E take off · A S D F toppings · SPACE serve · X bin",
+        "tagline": "Hot, fast, and only slightly on fire."
       }
     }
   },
@@ -1436,6 +1442,40 @@
         "Have you considered bowling?",
         "That was the scenic route.",
         "Even the fish are laughing."
+      ]
+    },
+    "burritoRush": {
+      "hint": "1 2 3 grill · Q W E take off (when green) · A S D F toppings · SPACE serve · X bin",
+      "hintShort": "Grill → take it off when green → toppings → SERVE",
+      "ready": "GET READY!",
+      "readySub": "Grill it, wrap it, serve it — don’t burn it!",
+      "score": "★ {{n}}",
+      "filling": {
+        "chicken": "CHICKEN",
+        "beef": "BEEF",
+        "veggie": "VEGGIE"
+      },
+      "topping": {
+        "rice": "RICE",
+        "beans": "BEANS",
+        "cheese": "CHEESE",
+        "salsa": "SALSA"
+      },
+      "serve": "SERVE",
+      "bin": "BIN",
+      "full": "GRIDDLE FULL",
+      "raw": "RAW!",
+      "boardBusy": "HANDS FULL",
+      "noFilling": "NO FILLING!",
+      "wrong": "WRONG ORDER!",
+      "burnt": ["CHARCOAL!", "BURNT!", "CREMATED", "TOO WELL DONE", "SMOKE ALARM!", "CRISPY…"],
+      "walkout": [
+        "I’M LEAVING!",
+        "TERRIBLE SERVICE",
+        "I’LL GET A KEBAB",
+        "STILL WAITING…",
+        "ONE STAR!",
+        "FORGET IT!"
       ]
     }
   },

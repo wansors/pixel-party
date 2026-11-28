@@ -8,6 +8,7 @@ import { Brawl } from './brawl'
 import { BrickBuster } from './brickBuster'
 import { BubblePop } from './bubblePop'
 import { BugSmash } from './bugSmash'
+import { BurritoRush } from './burritoRush'
 import { ButtonMasher } from './buttonMasher'
 import { ColorTrap } from './colorTrap'
 import { RallyStage, SpeedCircuit } from './courseRace'
@@ -135,6 +136,7 @@ const FACTORIES: Record<MiniGameId, () => MiniGame<unknown, unknown>> = {
   'sky-joust': () => new SkyJoust() as unknown as MiniGame<unknown, unknown>,
   'bar-rush': () => new BarRush() as unknown as MiniGame<unknown, unknown>,
   'pixel-putt': () => new PixelPutt() as unknown as MiniGame<unknown, unknown>,
+  'burrito-rush': () => new BurritoRush() as unknown as MiniGame<unknown, unknown>,
 }
 
 export const MINIGAME_IDS: readonly MiniGameId[] = Object.keys(FACTORIES)

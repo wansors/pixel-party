@@ -641,6 +641,12 @@
         "blurb": "Un hoyo de minigolf con muy mala leche: rebota en las paredes, aprovecha las cuestas y esquiva la arena y el agua. Gana quien la meta en menos golpes.",
         "controls": "Arrastra atrás y suelta · ← → / A D apuntar · ↑ ↓ / W S fuerza · ESPACIO golpear",
         "tagline": "Todo está en la muñeca. Y en las paredes."
+      },
+      "burrito-rush": {
+        "name": "¡A Toda Plancha!",
+        "blurb": "Lleva el puesto de burritos: haz los rellenos a la plancha sin que se quemen, ponles los toppings que pide cada cliente y sirve rápido. La cola no para.",
+        "controls": "1 2 3 plancha · Q W E retirar · A S D F toppings · ESPACIO servir · X basura",
+        "tagline": "Rápido, caliente y solo un poquito chamuscado."
       }
     }
   },
@@ -1466,6 +1472,47 @@
         "¿Has probado con la petanca?",
         "Te has hecho la ruta turística, ¿eh?",
         "Hasta los peces se están partiendo de risa."
+      ]
+    },
+    "burritoRush": {
+      "hint": "1 2 3 a la plancha · Q W E retirar (en verde) · A S D F toppings · ESPACIO servir · X basura",
+      "hintShort": "Plancha → retira en verde → toppings → SERVIR",
+      "ready": "¡PREPARADOS!",
+      "readySub": "A la plancha, a la tortilla y al cliente… ¡sin quemarlo!",
+      "score": "★ {{n}}",
+      "filling": {
+        "chicken": "POLLO",
+        "beef": "TERNERA",
+        "veggie": "VERDURA"
+      },
+      "topping": {
+        "rice": "ARROZ",
+        "beans": "FRIJOLES",
+        "cheese": "QUESO",
+        "salsa": "SALSA"
+      },
+      "serve": "SERVIR",
+      "bin": "BASURA",
+      "full": "PLANCHA LLENA",
+      "raw": "¡CRUDO!",
+      "boardBusy": "TABLA OCUPADA",
+      "noFilling": "¡SIN RELLENO!",
+      "wrong": "¡NO ERA ESO!",
+      "burnt": [
+        "¡CARBÓN!",
+        "¡QUEMADO!",
+        "¡CHAMUSCADO!",
+        "¡HUELE A QUEMADO!",
+        "¡A LA BRASA DE MÁS!",
+        "¡QUE SALTA LA ALARMA!"
+      ],
+      "walkout": [
+        "¡ME PIRO!",
+        "¡QUÉ LENTITUD!",
+        "¡ME VOY AL KEBAB!",
+        "¡VAYA SERVICIO!",
+        "¡UNA ESTRELLA!",
+        "¡PASO DE ESPERAR!"
       ]
     }
   },

@@ -812,6 +812,18 @@ export const MINIGAMES: readonly MiniGameMeta[] = [
     axes: ['precision', 'focus'],
   },
   {
+    id: 'burrito-rush',
+    name: 'Burrito Rush',
+    format: 'ffa',
+    players: { min: 1, max: 12, best: [2, 12] },
+    realtime: true,
+    mobileFriendly: true,
+    durationSec: 75,
+    blurb:
+      'Run the burrito counter: grill the fillings without burning them, add the toppings each order wants and serve it fast. The queue never stops.',
+    axes: ['speed', 'focus'],
+  },
+  {
     id: 'marbles-duel',
     name: 'Marbles Duel',
     format: 'duel',

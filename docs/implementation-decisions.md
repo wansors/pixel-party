@@ -1646,3 +1646,45 @@ misses — each would be speculative or gated, and the project rule is "nothing 
   snapshot copy). Bot `bots/pixel-putt.ts`.
 - **Revert**: the four files, the registry / catalog / scene-map / music-mood / stat-word / i18n
   entries, the two `Sfx` voices, the bot and the thumbnail.
+
+### D58 — Burrito Rush: grill it, top it, serve it, don't burn it — DONE
+
+- **Date**: 2026-11-27. **Context**: the owner: "a cooking one, making burritos or something like that,
+  where you have to go fast without them burning". The catalog had a serving rush (Bar Rush, D52) but
+  nothing about cooking against a timer.
+- **What**: `burrito-rush`, FFA, 1–12 (best 2–12), 75 s, mobile-friendly.
+  - Everyone runs their own kitchen against the same seeded queue of customers (`buildOrders`). Each
+    order wants a filling (chicken, beef or veggies) and toppings (rice, beans, cheese, salsa): from
+    0–1 early to 1–3 late; the gap between customers eases 3.6 s → 1.4 s and their patience 18 s → 10 s
+    (D40).
+  - The counter holds four customers; the rest wait in line and walk up as soon as there's room (never
+    before their seeded time), and their patience starts at the counter. So the queue is the same for
+    everyone but a quicker cook meets more customers. A first version capped the queue for the worst
+    case (nobody served): it throttled everyone to ~one customer every 4 s and even a slow bot served
+    them all.
+  - The griddle has three slots. Each filling cooks in its own time and burns soon after (chicken
+    3.6 s / 6.0 s, beef 2.7 s / 4.6 s, veggies 1.8 s / 3.3 s): a burn costs 2 points and leaves a burnt
+    lump to scrape off. A done filling goes onto the tortilla (one at a time; a raw one stays on);
+    toppings are added in any order; SERVE gives the burrito to the oldest open order it matches
+    exactly: 5 + 1 per topping + up to 3 for speed (the patience left). A burrito nobody ordered costs
+    2 and is lost; a customer who gives up costs 3; the bin is free. The score never drops below 0.
+  - Netcode like Bar Rush (D52): the kitchen changes only on a command or a moment in time (a burn, a
+    customer arriving or giving up), all in whole milliseconds (`kitchenRun` in `@pp/shared`); commands
+    carry their press time and the server judges 150 ms behind, so the client predicts its own kitchen
+    exactly.
+  - Screen: the ticket rail (the customer's face, the filling and toppings they want — the same icons as
+    the buttons — and a patience bar), the griddle with a cook bar per slot (raw amber, the green "done"
+    window, a red blink just before it burns), the filling and topping buttons, the board with your
+    tortilla, SERVE and the bin; your avatar runs the griddle. Keyboard rows match the screen rows: 1 2 3
+    grill, Q W E take off, A S D F toppings, SPACE serve, X bin; or click / tap. Steam and smoke puffs
+    (pooled), a sizzle and a timer "ding" (two new `Sfx` voices), the burrito flying to its ticket.
+  - Ranked by score (`48 pts`), then fewer burnt + wrong + missed. Bot simulations (6 seeds, perfect
+    planning): one action every 0.3 s serves all ~24 customers (~190 pts); every 0.65 s 120–160 with a
+    few burns; every 0.9 s 50–120; every 1.2 s almost nothing.
+- **Tests**: `burritoRush.test.ts` (cook / burn timing per filling, the full grill → take → top → serve
+  path and its points, three slots and one filling on the board, burning once and scraping, wrong
+  burritos, the bin, the oldest matching order, the counter of four and the line, the seeded queue's
+  ramp, commands before GO / unknown / clamped, behind-real-time judging, ranking, leavers, the
+  snapshot copy). Bot `bots/burrito-rush.ts`.
+- **Revert**: the four files, the registry / catalog / scene-map / i18n entries, the two `Sfx` voices,
+  the bot and the thumbnail.

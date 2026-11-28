@@ -105,6 +105,7 @@
 | `sky-joust` | 2–12 | 3–8 | OK (added 2026-11-21, D51) | A joust needs a rival (min 2). One shared sky with 12 spawn spots on the ledges (respawn picks the one farthest from everyone); crowded at 10+, where jousts get random. |
 | `bar-rush` | 1–12 | 2–12 | OK (added 2026-11-21, D52) | Everyone tends their own bar against the same crowd, so the headcount only fills the score strip (3 rows on a phone). |
 | `pixel-putt` | 1–12 | 2–10 | OK (added 2026-11-27, D57) | Everyone plays their own ball on the same hole (no collisions), so the headcount only adds ghost balls and fills the score strip (one row at 1080p with 12). Past ~10 the ghost balls crowd the tee early on. |
+| `burrito-rush` | 1–12 | 2–12 | OK (added 2026-11-27, D58) | Everyone runs their own kitchen against the same queue, so the headcount only fills the score strip (one row at 1080p with 12, three on a phone). |
 
 ### Racing & athletics
 

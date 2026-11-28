@@ -66,7 +66,8 @@ Scissors (`rock-paper-scissors`, D43), K4 Sharpshooter (`sharpshooter`, D45), an
 pair K5 Spook Snatch (`spook-snatch`, D46) and K6 Hit, Pull, Twist (`hit-pull-twist`, D47). Then the
 arcade-classics wave: K7 Road Hop (`road-hop`, D48), K8 Brick Buster (`brick-buster`, D49), K9 Munch
 Maze (`munch-maze`, D50), K10 Sky Joust (`sky-joust`, D51) and K11 Bar Rush (`bar-rush`, D52). Then
-(2026-11-27) K12 Pixel Putt (`pixel-putt`, D57). **67 mini-games total.**
+(2026-11-27) K12 Pixel Putt (`pixel-putt`, D57) and K13 Burrito Rush (`burrito-rush`, D58). **68
+mini-games total.**
 
 > **Difficulty curves (D40, 2026-11-21)**: about 26 games were retuned from linear or flat pacing to
 > non-linear ramps (the shared `easeIn` / `rampEase` / `rampExp` / `compound` helpers in
@@ -1087,6 +1088,21 @@ avatar. See `implementation-decisions.md` D22.
 - **Latency**: none felt — the physics is shared and deterministic: your putt rolls the moment you
   strike it and rivals' putts replay from the snapshot.
 
+### K13. ✅ Burrito Rush — implemented (`burrito-rush`)
+- **Concept**: a cooking rush at a burrito counter — grill the fillings without burning them, top them,
+  serve them fast — on everyone's own kitchen against the same queue (D58).
+- **Type**: FFA, 1–12 (best 2–12) · **Input**: 1 2 3 grill, Q W E take off, A S D F toppings, SPACE
+  serve, X bin; or click / tap · **Duration**: 75 s · **Banter**: 💥💥 · **Mobile-friendly**: yes
+- **Rules**: each customer wants a filling and some toppings and waits for a while. Fillings cook on a
+  three-slot griddle, each at its own pace, and burn soon after (−2). A done filling goes on the
+  tortilla, then the toppings, then SERVE: it goes to the oldest order it matches (5 + 1 per topping +
+  a speed bonus). A burrito nobody ordered costs 2; a customer who gives up costs 3. Four customers at
+  the counter at most — the next walks up as soon as there's room, so a quicker cook meets more of them.
+  Orders come faster and want more toppings over the round (D40).
+- **Win condition / Result**: highest score (`48 pts`); fewer burnt, wrong and missed break ties.
+- **Latency**: low — the kitchen rules are shared and event-timed in whole ms; commands carry their
+  press time and the server judges 150 ms behind, so the client predicts its own kitchen exactly.
+
 ---
 
 ## Variety coverage
@@ -1094,8 +1110,8 @@ avatar. See `implementation-decisions.md` D22.
 | Axis | Covered by |
 |------|------------|
 | Reflexes / reaction | A1, A6, B1, E7, F5, F7, G2, G5, I3, K2, K6, K8, K10 |
-| Attention / focus (inhibition) | E1, E3, E4, G1, K5, K6, K11, K12 |
-| Speed / endurance | A2, A9, C1, F1, F2, G3, K11 |
+| Attention / focus (inhibition) | E1, E3, E4, G1, K5, K6, K11, K12, K13 |
+| Speed / endurance | A2, A9, C1, F1, F2, G3, K11, K13 |
 | Knowledge | A3, J1 |
 | Mental math | E2 |
 | Memory | A4, A11, E8 |
@@ -1109,7 +1125,7 @@ avatar. See `implementation-decisions.md` D22.
 
 | Format | Mini-games |
 |--------|-----------|
-| Individual (FFA) | A1–A11, D1–D3, E1–E6, E8–E10, F1–F7, G1–G5, I1–I6, J1, K1, K2, K4–K6, K7, K8, K9, K10, K11, K12 |
+| Individual (FFA) | A1–A11, D1–D3, E1–E6, E8–E10, F1–F7, G1–G5, I1–I6, J1, K1, K2, K4–K6, K7, K8, K9, K10, K11, K12, K13 |
 | Duel (1v1 / bracket) | B1, B2, B3, E7, G6, K3 |
 | Team | C1, C2, C3 |
 

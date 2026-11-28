@@ -349,6 +349,18 @@ export class Sfx {
     this.tone(260, 160, { type: 'triangle', slideTo: 110, delayMs: 170, gain: 0.32 })
   }
 
+  // Something hitting a hot griddle: a hissing sizzle.
+  sizzle(): void {
+    this.noise(420, { filter: 'highpass', freq: 5200, freqTo: 3000, gain: 0.16, attackMs: 8 })
+    this.noise(160, { filter: 'bandpass', freq: 1400, q: 1.2, gain: 0.06, delayMs: 20 })
+  }
+
+  // A kitchen timer's bell: done!
+  ding(): void {
+    this.tone(1760, 220, { type: 'triangle', gain: 0.18 })
+    this.tone(2637, 160, { type: 'sine', delayMs: 10, gain: 0.07 })
+  }
+
   // Glass giving way: a bright crack and a tinkle of shards.
   shatter(): void {
     this.noise(260, { filter: 'highpass', freq: 3500, freqTo: 1800, gain: 0.26 })
