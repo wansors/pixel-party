@@ -77,8 +77,9 @@ interface Button {
 // Pixel Weight canvas. A pixel-art object sits on a weighing scale for flashMs (a draining bar shows
 // how long), then hides; dial in how many pixels it had — type the number, drag the slider, tap/hold
 // − +, or ← → (±1) / ↑ ↓ (±10) — and press GUESS (Enter / Space). The scale's LED shows the guess; after
-// a guess it briefly shows the real count while the score delta rates the estimate. The server owns
-// the true counts and scoring.
+// a guess it briefly shows the real count on an empty scale while the score delta rates the estimate,
+// and only then does the next object land (the LED back at --): the last answer must never read as
+// the new object's weight. The server owns the true counts and scoring.
 export class PixelWeightScene extends MiniGameScene<PixelWeightSnapshot> {
   private prompt?: Phaser.GameObjects.Text
   private pixels: Phaser.GameObjects.Image[] = []
@@ -115,6 +116,10 @@ export class PixelWeightScene extends MiniGameScene<PixelWeightSnapshot> {
   private lastScore = 0
   private lastCount = 0
   private revealUntil = 0
+  // The next object waits off the scale until the last answer's reveal is over.
+  private holdUntil = 0
+  // The object the server had you on last frame (-1 = none): a change means your guess was scored.
+  private atIndex = -1
   private controlsOn = false
   private finished = false
   // Digits typed so far for this object, and when the last one landed.
@@ -156,6 +161,8 @@ export class PixelWeightScene extends MiniGameScene<PixelWeightSnapshot> {
     this.lastScore = 0
     this.lastCount = 0
     this.revealUntil = 0
+    this.holdUntil = 0
+    this.atIndex = -1
     this.guess = 0
     this.controlsOn = false
     this.finished = false
@@ -432,8 +439,10 @@ export class PixelWeightScene extends MiniGameScene<PixelWeightSnapshot> {
     return snap.objects.find((o) => o.index === at) ?? null
   }
 
+  // Only the object you've seen, once its flash is over (not the next one, still waiting to land).
   private canGuess(): boolean {
-    return this.currentObject() !== null && this.time.now >= this.flashUntil
+    const obj = this.currentObject()
+    return obj !== null && obj.index === this.drawnIndex && this.time.now >= this.flashUntil
   }
 
   private setGuessFromX(x: number): void {
@@ -608,8 +617,13 @@ export class PixelWeightScene extends MiniGameScene<PixelWeightSnapshot> {
     }
     const obj = this.currentObject(snap)
     const myScore = snap.scores[this.selfId] ?? 0
-    const advanced = obj ? obj.index !== this.drawnIndex : this.drawnIndex >= 0 && !this.finished
-    if (advanced && this.drawnIndex >= 0) this.rate(myScore - this.lastScore, this.lastCount)
+    const at = obj ? obj.index : -1
+    if (this.atIndex >= 0 && at !== this.atIndex) {
+      this.rate(myScore - this.lastScore, this.lastCount)
+      this.holdUntil = this.time.now + REVEAL_MS
+      this.emptyScale()
+    }
+    this.atIndex = at
     this.lastScore = myScore
 
     if (!obj) {
@@ -617,9 +631,13 @@ export class PixelWeightScene extends MiniGameScene<PixelWeightSnapshot> {
       this.showFinished(!(this.selfId in snap.at))
       return
     }
-    if (obj.index !== this.drawnIndex) this.drawObject(obj)
-
     const now = this.time.now
+    if (obj.index !== this.drawnIndex) {
+      // The last answer is still on the LED: the scale stays empty until it's gone.
+      if (now < this.holdUntil) return
+      this.drawObject(obj)
+    }
+
     const flashing = now < this.flashUntil
     if (flashing !== this.shownFlash) {
       this.shownFlash = flashing
@@ -669,6 +687,16 @@ export class PixelWeightScene extends MiniGameScene<PixelWeightSnapshot> {
       const x = Math.round(this.trackX0 + (v / Math.max(1, this.maxGuess)) * w)
       g.fillRect(x - 1, y + 10, 2, v % 50 === 0 ? 8 : 4)
     }
+  }
+
+  // Between objects: nothing on the plate, no controls, while the LED shows the real count.
+  private emptyScale(): void {
+    for (const p of this.pixels) p.setVisible(false)
+    this.question?.setVisible(false)
+    this.flashBar?.setVisible(false)
+    this.prompt?.setText('')
+    this.setControls(false)
+    this.shownFlash = null
   }
 
   private showFinished(spectator: boolean): void {

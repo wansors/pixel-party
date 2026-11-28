@@ -1725,3 +1725,22 @@ misses — each would be speculative or gated, and the project rule is "nothing 
   empty).
 - **Revert**: the route, `ListRoomsUseCase`, `RoomSummaryDto`, `Room.capacity`, `freeColor` and the
   previous `join.component.ts` + its i18n keys.
+
+### D60 — Pixel Weight: the last answer no longer sits on the scale under the next object — DONE
+
+- **Date**: 2026-11-28. **Context**: the owner: "Pixel Weight shows the correct weight and then hides
+  it for the user to find". The scene never showed the current object's count, but it looked exactly
+  like it: after a guess, the scale's LED showed the real count of the object just guessed for 0.9 s
+  ("It was 48") — while the next object was already flashing on the plate. A number on a scale's
+  display with an object on the plate reads as that object's weight; and since the objects come
+  smallest first, the previous count was a real hint for the next one. During the same 0.9 s the
+  keys could also send a guess for the next object before it had been seen.
+- **What**: after a guess the scale empties (no object, no controls, the prompt blank) while the LED
+  and the floating "It was N" show the real count; only then does the next object land, its flash
+  starting there, with the LED back at `--`. A guess is only taken for the object that has been on
+  the scale (`canGuess` checks the drawn object). The rating now follows the object the server has
+  you on, not the one drawn (which is what lets the next one wait).
+  - The pause costs up to 7 × 0.9 s, so the round grows from 30 s to 36 s to keep the same playing
+    time.
+- **Revert**: `PixelWeightScene.ts` (the hold, `emptyScale`, the `canGuess` check, `atIndex`) and the
+  catalog's `durationSec`.

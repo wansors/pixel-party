@@ -240,7 +240,7 @@ export const MINIGAMES: readonly MiniGameMeta[] = [
     players: { min: 1, max: 12, best: [2, 8] },
     realtime: true,
     mobileFriendly: true,
-    durationSec: 30,
+    durationSec: 36,
     blurb: 'A pixel object flashes — guess how many pixels it is made of.',
     axes: ['precision', 'memory'],
   },

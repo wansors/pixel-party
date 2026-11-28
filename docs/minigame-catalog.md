@@ -459,8 +459,9 @@ Additional candidates, kept as short specs until scheduled. Full cards written w
   puzzle is a **seeded variant** of its object (`pixelVariant`: up to two inner rows/columns repeated, a
   few edge pixels nibbled off or grown on, mirrored on a coin flip), so a count learnt in one round is
   no use in the next. It weighs the whole shared set (26 objects since the lopsided ones were added for
-  Pixel Split on 2026-10-09). *Pixel Balance variant not built.* FFA · type / slider · ~30 s · low effort · low
-  latency · banter 💥💥.
+  Pixel Split on 2026-10-09). After each guess the real count shows on an empty scale (0.9 s) before
+  the next object lands (D60). *Pixel Balance variant not built.* FFA · type / slider · ~36 s · low
+  effort · low latency · banter 💥💥.
 - **E13. ✅ Quick Tetris** — a short, fast Tetris sprint (compact variant of **E10**): identical seeded
   piece sequence for all; clear as many lines as possible in a fixed short window (or reach N lines
   fastest). *Implemented (`quick-tetris`): the same shared Tetris engine as Line Clear Sprint (7-bag,
