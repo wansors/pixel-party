@@ -143,7 +143,8 @@ outcomes. See `minigame-catalog.md` §H and `scoring-system.md`.
 ### FR-2 — Players
 - FR-2.1 **Anonymous players, no registration**: each player gets a **unique color** (per room), a
   **pixel avatar ("monigote")** picked from a preset set, and a **name** (typed, or auto-generated if
-  blank). Color + avatar + name identify the player everywhere. See `art-direction.md` §6.
+  blank). The entry screen rolls a random look and the server keeps the color unique on join; the lobby
+  lets a player change all three (D40, D59). Color + avatar + name identify the player everywhere. See `art-direction.md` §6.
 - FR-2.2 "Ready/not ready" status in the lobby.
 - FR-2.3 Reconnection: if a player drops, they can rejoin the ongoing session keeping their points.
 - FR-2.4 Kick by the host.

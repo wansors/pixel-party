@@ -78,7 +78,7 @@ index.ts                    # bootstrap().catch(...)
 ```
 app/
   core/{net, i18n, audio}                 # GameSocketService, Transloco language/catalog, AudioService
-  features/join/                          # entry screen (name, avatar, color, create/join)
+  features/join/                          # entry screen (random look + name, create, live room list — D59)
   features/room/                          # the whole room lifecycle
     room.store.ts                         # per-room RoomStore: signals, ServerMsg handling, intents,
                                           #   GameClient (Phaser) bridge
@@ -158,7 +158,7 @@ clock/random/id/live-rooms and every use case with its ports, then calls `startG
 `Bun.serve({ port, fetch, websocket: { open, message, close, idleTimeout } })`. Uses Bun's built-in
 pub/sub: `ws.subscribe(topic)` / `server.publish(topic, data)`.
 
-- **Upgrade flow**: `fetch` handles `/api/*` (HTTP: create/join room, health) and upgrades WS
+- **Upgrade flow**: `fetch` handles `/api/*` (HTTP: create room, list rooms, room-exists probe, health) and upgrades WS
   connections. On upgrade, attach server-resolved identity (`playerId`, `roomCode`, `isHost`) to
   `ws.data` — **never client-asserted**. Origin allowlist check (fail-closed); in party mode an upgrade
   from the page this server served (Origin host = Host) is accepted too. Any other GET/HEAD falls

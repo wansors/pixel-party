@@ -41,6 +41,20 @@ export interface PlayerDto {
 // The room lifecycle phase drives which UI/scene is active.
 export type RoomPhase = 'lobby' | 'round-intro' | 'round' | 'round-result' | 'scoreboard' | 'final'
 
+// GET /api/rooms (D59): the rooms someone is connected to, for the entry screen's room list on the LAN.
+// Nothing private — no player ids or seat tokens, only what the lobby shows its members anyway.
+export interface RoomSummaryDto {
+  code: string
+  phase: RoomPhase
+  // The host's name ('' while nobody holds the role).
+  host: string
+  // Connected players, and how many the room takes.
+  players: number
+  max: number
+  // The connected members' looks, host first (the list's little avatars).
+  members: { avatar: string; color: string }[]
+}
+
 export interface ScoreEntryDto {
   playerId: string
   points: number

@@ -14,7 +14,6 @@
     "sfx": "Efectos"
   },
   "join": {
-    "title": "* PIXEL PARTY *",
     "yourName": "TU NOMBRE",
     "avatar": "Avatar",
     "color": "Color",
@@ -25,7 +24,15 @@
     "roomNotFound": "La sala {{code}} no existe. ¿Seguro que es esa?",
     "kicked": "El anfitrión te ha echado de la sala",
     "tagline": "{{n}} minijuegos · una sala · piques para rato",
-    "or": "o métete en la de un colega"
+    "player": "JUGADOR 1",
+    "lookNote": "Look al azar · cámbialo en la sala",
+    "rooms": "Salas activas",
+    "live": "EN DIRECTO",
+    "searching": "Buscando salas",
+    "noRooms": "No hay ninguna sala · ¡crea tú la primera!",
+    "hostRoom": "Sala de {{name}}",
+    "full": "LLENA",
+    "playing": "JUGANDO"
   },
   "room": {
     "code": "SALA",

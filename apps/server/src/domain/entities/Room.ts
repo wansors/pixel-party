@@ -44,6 +44,10 @@ export class Room {
   get lastActivityAt(): number {
     return this._lastActivityAt
   }
+  // How many players the room takes.
+  get capacity(): number {
+    return this.maxPlayers
+  }
   get isFull(): boolean {
     return this.players.size >= this.maxPlayers
   }

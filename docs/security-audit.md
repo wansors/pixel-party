@@ -117,4 +117,6 @@ client.
 - **The origin check stops browsers only.** It blocks other websites from opening a socket to the
   server. A script can fake `Origin`, which is why the seat token and the validation above exist.
 - **Room codes can be enumerated.** A guest on the LAN could probe the codes (`/api/rooms/:code`).
-  The codes are 4 characters and rooms carry no private data.
+  The codes are 4 characters and rooms carry no private data. Since D59 the entry screen lists the
+  occupied rooms anyway (`GET /api/rooms`: code, phase, host name, headcount, avatars and colors — no
+  ids or seat tokens): at a LAN party, finding the room is the point.

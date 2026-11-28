@@ -14,7 +14,6 @@
     "sfx": "SFX"
   },
   "join": {
-    "title": "* PIXEL PARTY *",
     "yourName": "YOUR NAME",
     "avatar": "Avatar",
     "color": "Color",
@@ -25,7 +24,15 @@
     "roomNotFound": "Room {{code}} not found",
     "kicked": "You were removed from the room by the host",
     "tagline": "{{n}} mini-games · one room · endless bragging rights",
-    "or": "or join a friend"
+    "player": "PLAYER 1",
+    "lookNote": "Random look · change it in the lobby",
+    "rooms": "Active rooms",
+    "live": "LIVE",
+    "searching": "Looking for rooms",
+    "noRooms": "No rooms yet · create one!",
+    "hostRoom": "{{name}}’s room",
+    "full": "FULL",
+    "playing": "PLAYING"
   },
   "room": {
     "code": "ROOM",

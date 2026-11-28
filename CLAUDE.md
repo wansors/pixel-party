@@ -92,7 +92,8 @@ Documentation lives in `docs/`:
   pixel-art set for weight/split; `tetrisSprint` is shared by `line-clear-sprint`/`quick-tetris`;
   `athletics` by the four track & field events; `microRace` also holds the circuit layouts; `pixelPutt`
   the mini-golf holes and the deterministic ball physics both sides roll).
-- `apps/client` — Angular 22 shell; `features/join`; `features/room` = `RoomStore` (per-room state,
+- `apps/client` — Angular 22 shell; `features/join` (the entry screen: a random look + name, create
+  room, the live list of the server's rooms — D59); `features/room` = `RoomStore` (per-room state,
   ServerMsg handling, intents, Phaser bridge) + `RoomComponent` shell + one view component per phase
   (`lobby/`, `intro/`, `result/`, `final/`, `live-board/`); `core/net/game-socket.service`; `game/`
   (Phaser, framework-agnostic): `GameClient`, `serverMsgRouter`, `RoundState` (snapshot + roster

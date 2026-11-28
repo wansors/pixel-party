@@ -1,6 +1,7 @@
 import { APP_VERSION } from '@pp/shared'
 import type { LiveRoomRegistry } from '../../../application/ports/LiveRoomRegistry'
 import type { CreateRoomUseCase } from '../../../application/use-cases/CreateRoomUseCase'
+import { ListRoomsUseCase } from '../../../application/use-cases/ListRoomsUseCase'
 import { config } from '../../../config'
 import type { Logger } from '../../observability/logger'
 import type { Metrics } from '../../observability/metrics'
@@ -36,8 +37,8 @@ const json = (body: unknown, status: number, origin: string | null): Response =>
     headers: { 'content-type': 'application/json', ...cors(origin) },
   })
 
-// Minimal /api surface: health, create room, and a room-exists probe the join screen uses before
-// upgrading the socket. Room JOIN identity is resolved on the WS side; these are pre-upgrade helpers.
+// Minimal /api surface: health, the room list and create room (the entry screen, D59), and a
+// room-exists probe the join screen uses before upgrading the socket. Room JOIN identity is resolved on the WS side; these are pre-upgrade helpers.
 // `path` is the request path below BASE_PATH (defaults to the URL's own path).
 export async function handleHttp(req: Request, deps: HttpDeps, path?: string): Promise<Response> {
   const pathname = path ?? new URL(req.url).pathname
@@ -49,6 +50,10 @@ export async function handleHttp(req: Request, deps: HttpDeps, path?: string): P
 
   if (pathname === '/api/metrics' && req.method === 'GET') {
     return json(deps.metricsSnapshot?.() ?? {}, 200, origin)
+  }
+
+  if (pathname === '/api/rooms' && req.method === 'GET') {
+    return json({ rooms: new ListRoomsUseCase(deps.rooms).execute() }, 200, origin)
   }
 
   if (pathname === '/api/rooms' && req.method === 'POST') {

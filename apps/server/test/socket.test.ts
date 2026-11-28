@@ -264,7 +264,8 @@ describe('SET_PROFILE', () => {
     expect(await ack(ada.client)).toMatchObject({ ok: true })
     const seen = await lobbyWhere(host.client, (m) => m.players.some((p) => p.name === 'ADA'))
     const me = seen.players.find((p) => p.name === 'ADA')
-    expect(me).toMatchObject({ avatar: 'owl', color: '#29d3f2' })
+    // Ada asked for the host's color at JOIN, so she got the first free one (D59) — and keeps it.
+    expect(me).toMatchObject({ avatar: 'owl', color: PLAYER_COLORS[0] })
     // A malformed shape is refused at the boundary without hurting the server.
     ada.client.ws.send(JSON.stringify({ type: 'SET_PROFILE', name: 42 }))
     expect(await ada.client.next('ERROR')).toMatchObject({ reason: 'malformed message' })
@@ -290,5 +291,59 @@ describe('SET_PROFILE', () => {
     config(-3)
     expect((await lobbyAfter(host.client)).rounds).toBe(0)
     host.client.ws.close()
+  })
+})
+
+// The entry screen's room list (D59) and the unique color a joiner gets.
+describe('GET /api/rooms', () => {
+  interface Summary {
+    code: string
+    phase: string
+    host: string
+    players: number
+    max: number
+    members: { avatar: string; color: string }[]
+  }
+  const listed = async (code: string): Promise<Summary | undefined> => {
+    const res = await fetch(`http://localhost:${server.port}/api/rooms`)
+    expect(res.status).toBe(200)
+    const body = (await res.json()) as { rooms: Summary[] }
+    return body.rooms.find((r) => r.code === code)
+  }
+
+  test('lists the rooms someone is in, host first, with nothing private', async () => {
+    const code = await createRoom()
+    // Nobody in it yet: not listed.
+    expect(await listed(code)).toBeUndefined()
+    const host = await connect(code)
+    host.ws.send(JSON.stringify({ type: 'JOIN', name: 'Hosty', color: '#ff3e7f', avatar: 'cat' }))
+    const welcome = await host.next('WELCOME')
+    if (welcome.type !== 'WELCOME') throw new Error('no welcome')
+    // Asks for the host's color: gets the first free one instead.
+    const ada = await connect(code)
+    ada.ws.send(JSON.stringify({ type: 'JOIN', name: 'Ada', color: '#ff3e7f', avatar: 'owl' }))
+    await ada.next('WELCOME')
+    const room = await listed(code)
+    expect(room).toEqual({
+      code,
+      phase: 'lobby',
+      host: 'Hosty',
+      players: 2,
+      max: 10,
+      members: [
+        { avatar: 'cat', color: '#ff3e7f' },
+        { avatar: 'owl', color: PLAYER_COLORS[1] },
+      ],
+    })
+    const raw = await (await fetch(`http://localhost:${server.port}/api/rooms`)).text()
+    expect(raw).not.toContain(welcome.playerId)
+    expect(raw).not.toContain(welcome.rejoinToken)
+    // Everyone gone: off the list.
+    host.ws.close()
+    ada.ws.close()
+    await host.closed
+    await ada.closed
+    for (let i = 0; i < 50 && (await listed(code)); i++) await Bun.sleep(10)
+    expect(await listed(code)).toBeUndefined()
   })
 })

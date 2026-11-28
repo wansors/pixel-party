@@ -259,7 +259,8 @@ misses — each would be speculative or gated, and the project rule is "nothing 
   need to be re-picked every room join anyway — marginal value for the build cost.
 - **Revisit if**: never, without an explicit new product requirement — same durability as D15. If a
   private per-room "quick chat"/emote wheel is ever wanted, treat it as a fresh, small, scoped feature
-  proposal rather than reopening Phase 7.
+  proposal rather than reopening Phase 7. (D59 added a list of the server's own rooms to the entry
+  screen — LAN discovery, not internet matchmaking; this decision stands.)
 
 ### D17 — Scaling: single-instance, permanently — no multi-instance/Redis backplane — DECIDED
 
@@ -1688,3 +1689,39 @@ misses — each would be speculative or gated, and the project rule is "nothing 
   snapshot copy). Bot `bots/burrito-rush.ts`.
 - **Revert**: the four files, the registry / catalog / scene-map / i18n entries, the two `Sfx` voices,
   the bot and the thumbnail.
+
+### D59 — A simpler entry screen with the LAN's live room list — DONE
+
+- **Date**: 2026-11-28. **Context**: the owner: "a way to see the active rooms on the main page; make
+  it simpler, but keep it retro" — and "the color/shape should be random on the main page, so they
+  aren't all the same in the lobby; change it there if you like".
+- **Relation to D16**: D16 dropped *public matchmaking* — finding strangers over the internet. This is
+  not that: it lists the rooms of the one server everyone at the party already reached (LAN, no
+  accounts, nothing new about who's playing beyond what each lobby already shows). D16 stands.
+- **What**:
+  - `GET /api/rooms` (`ListRoomsUseCase`): every room someone is connected to, with its code, phase,
+    host name, headcount / capacity and the connected members' avatar + color (host first) — no ids,
+    no seat tokens. Open lobbies first (the fullest first), then full ones and sessions in progress;
+    empty rooms (just created, or waiting for the sweeper) are left out. The response is
+    `{ rooms: RoomSummaryDto[] }` (`@pp/shared` protocol).
+  - The entry screen keeps the hopping logo and the arcade windows, and drops the avatar grid and the
+    color chips: **PLAYER 1** (a random avatar and color, the random name, CREATE ROOM, a note that the
+    look changes in the lobby — the profile editor, D40) and **ACTIVE ROOMS** (a blinking LIVE light,
+    one row per room: code, "Pepe's room", headcount, the members' little avatars (6, then +N), JOIN on
+    open lobbies, FULL / PLAYING on the rest; an empty state with a blinking cursor; the code field
+    underneath for invite codes and rooms on another screen). Two windows side by side on a PC,
+    stacked on a phone. The list refreshes every 3 s while the page is visible.
+  - **Unique colors at JOIN** (`freeColor`): the asked color if nobody in the room wears it, else the
+    first free one. With random picks two players often ask for the same color; the PRD's "unique
+    color per room" (FR-2.1) is now enforced rather than left to the join form. SET_PROFILE still lets
+    a player pick any color in the lobby.
+  - Fix on the way: a code that isn't a room said "could not reach the server" (the probe's 404 was
+    taken as a network error); it now says the room doesn't exist.
+  - i18n: `join.player`, `lookNote`, `rooms`, `live`, `searching`, `noRooms`, `hostRoom`, `full`,
+    `playing`; `join.title` and `join.or` removed.
+- **Tests**: `ListRoomsUseCase.test.ts` (ordering, empty and disconnected-only rooms left out, the host
+  first, `freeColor`); `socket.test.ts` (`GET /api/rooms` end to end: an empty room isn't listed, the
+  summary, a taken color reassigned, nothing private in the payload, the room leaving the list once
+  empty).
+- **Revert**: the route, `ListRoomsUseCase`, `RoomSummaryDto`, `Room.capacity`, `freeColor` and the
+  previous `join.component.ts` + its i18n keys.
