@@ -291,7 +291,8 @@ seeded variants of the same content, because snapshots are broadcast to the whol
 
 Everything was upgraded before the public beta, so the launch is tested on the stack it ships with
 (D35).
-- [x] Bun 1.4.2 is the latest release; CI installs `latest`, and the README asks for 1.3+.
+- [x] Bun 1.4.2 is the latest release; CI installs `latest`, and the README asks for 1.3+. Since
+      2026-11-28 the image is built and run on **Bun 1.4.5** (the `Dockerfile` pin and `@types/bun`).
 - [x] **Angular 20 → 22.2** (one major at a time, with the official migrations), **TypeScript 6.0**
       and **zone.js 0.16**.
 - [x] **Phaser 3.90 → 4.2**: masks became Mask filters, render textures need `render()`, the

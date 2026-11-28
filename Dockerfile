@@ -3,7 +3,7 @@
 # serving the production web client, the /api and the /ws WebSocket on one port (party mode).
 # Run it: docker run -d --name pixel-party -p 3000:3000 <user>/pixel-party   (docs/docker.md)
 
-ARG BUN_VERSION=1.4.2
+ARG BUN_VERSION=1.4.5
 
 FROM --platform=$BUILDPLATFORM oven/bun:${BUN_VERSION} AS bun
 
