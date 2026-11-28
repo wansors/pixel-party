@@ -37,6 +37,7 @@ import { PangScene } from './PangScene'
 import { PixelBeatScene } from './PixelBeatScene'
 import { PixelDashScene } from './PixelDashScene'
 import { PixelHoopsScene } from './PixelHoopsScene'
+import { PixelPuttScene } from './PixelPuttScene'
 import { PixelRainScene } from './PixelRainScene'
 import { PixelSplitScene } from './PixelSplitScene'
 import { PixelWeightScene } from './PixelWeightScene'
@@ -134,6 +135,7 @@ export const SCENES: Readonly<Record<string, SceneCtor>> = {
   'munch-maze': MunchMazeScene,
   'sky-joust': SkyJoustScene,
   'bar-rush': BarRushScene,
+  'pixel-putt': PixelPuttScene,
   'tug-of-war': TugOfWarScene,
   'bomb-relay': BombRelayScene,
   'fleet-battle': FleetBattleScene,

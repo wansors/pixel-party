@@ -1601,3 +1601,48 @@ misses — each would be speculative or gated, and the project rule is "nothing 
   `audio.snd` removed.
 - **Revert**: restore `audio-controls.component.ts`, the two toggles and `audio.snd`.
 
+### D57 — Pixel Putt: one tricky hole of mini golf — DONE
+
+- **Date**: 2026-11-27. **Context**: the owner: "a mini golf game, a complicated course you have to
+  play in as few strokes as possible, with bounces, a slope or two, etc." The catalog had no aim-and-
+  power physics game where the course itself is the puzzle.
+- **What**: `pixel-putt`, FFA, 1–12 (best 2–10), 90 s, mobile-friendly.
+  - Everyone plays their own ball on the same seeded hole (balls never touch each other); rivals show
+    as ghost balls in their colour. One of three holes per round, each with its own trick: **The
+    Hairpin** (par 3: up a rise, round a bumper, down past a bunker and a pond — angled corners turn a
+    banked putt round the bend), **The Volcano** (par 3: the cup on top of a mound inside a moat, reached
+    only by the bridge on the far side — too soft rolls back, too hard flies over into the water) and
+    **Pinball Alley** (par 4: three zig-zag corridors, bumpers, a cross-slope toward a pond, two bumpers
+    guarding the cup).
+  - Physics (`@pp/shared` `puttRoll`): walls are segments (restitution 0.78), bumpers kick (restitution
+    1 + 60 u/s), rectangular slopes push the ball downhill, mounds/bowls push radially, sand brakes
+    hard, water costs a stroke and puts the ball back where it was struck. The cup takes a ball no
+    faster than 150 u/s; faster, the lip curls it and it rolls on. Integrated on a 5 ms grid with plain
+    arithmetic and `Math.sqrt` only, so it's bit-identical on the server and every browser.
+  - A putt is a velocity (`{ kind: 'putt', n, vx, vy }`, capped at full power, ignored below 4 %): the
+    course is static, so the whole roll follows from the ball's spot and the putt. The server scores it
+    the moment it arrives and only says when it was struck; your client plays it out on the spot (no
+    wait), rivals' putts replay from the snapshot on the server's clock. A putt is taken once the last
+    one has stopped (500 ms slack for the clock) and numbered, so a resend is dropped.
+  - Strokes cap at par + 5 (8 / 9): past it the ball is out (DNF). The bell stops a rolling ball where
+    it is: the stroke counts, a drop or splash it hadn't reached never happens. The round ends early
+    once every ball has dropped or is out (and stopped rolling).
+  - Ranking: sunk first, by strokes (ties stay ties); then the rest, nearest the cup measured around the
+    walls (a Dijkstra distance field over a 4-unit grid). Stats `3 strokes`, `hole in one!`, `DNF`
+    (`strokes` / `hole in one` added to the client's stat words).
+  - Controls: drag back anywhere and let go (the farther, the harder) — mouse or finger; or ← → / A D to
+    aim, ↑ ↓ / W S for power, SPACE / ENTER to putt. A dotted line shows the direction and power, never
+    the bounces. On a portrait phone the hole is drawn upright (the view rotates, not the course).
+  - Feedback: a putter "tock" and a cup-drop rattle (two new `Sfx` voices), bounces, bumper punches,
+    sand puffs, splashes ("+1"), lip-outs with a jab, and the score's name against par (HOLE IN ONE! /
+    EAGLE! / BIRDIE! / PAR! / BOGEY …). Your avatar lines the putt up from behind the ball. Music mood
+    `think` (calm).
+  - Tuning by simulation: a noise-aware solver (±2.5°, ±7 % power) sinks The Hairpin in 2–3, The
+    Volcano in 3–5 and Pinball Alley in 4–6; a sloppier one (±5°, ±12 %) rarely runs out of strokes.
+- **Tests**: `pixelPutt.test.ts` (the power cap, a flat roll and its determinism, wall bounces and no
+  tunnelling, slopes, sand, water and its penalty, drop vs lip-out, the volcano, bumper kicks, the
+  distance field, every hole fair and sunk within par by a perfect putter; putt order / still rolling /
+  slack, junk, sinking and the early finish, the cap, the bell, ranking and stats, leavers, the
+  snapshot copy). Bot `bots/pixel-putt.ts`.
+- **Revert**: the four files, the registry / catalog / scene-map / music-mood / stat-word / i18n
+  entries, the two `Sfx` voices, the bot and the thumbnail.

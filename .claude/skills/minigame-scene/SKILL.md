@@ -87,7 +87,7 @@ Shared kit — reuse before writing a private helper (duplicates were hoisted ou
 1. Every meaningful event (hit/miss, correct/wrong, level up, knock-out, win/lose) gets a sound AND a
    visual, derived from snapshot deltas — never spammed every frame, never hiding the game.
    - Pick the fitting sound from the `Sfx` palette (`hit`, `crash`, `explosion`, `shoot`, `jump`,
-     `land`, `whoosh`, `splash`, `step`, `lock`, `lineClear`, `flip`, `bounce`, `gunshot`, `shatter`…),
+     `land`, `whoosh`, `splash`, `step`, `lock`, `lineClear`, `flip`, `bounce`, `gunshot`, `shatter`, `putt`, `cup`…),
      not a generic beep.
    - Your own actions sound on the input frame.
    - Other players' moments go through `sfx.quiet(…)` and are throttled, so 12 players stay readable.

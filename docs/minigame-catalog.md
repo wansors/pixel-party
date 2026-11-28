@@ -65,8 +65,8 @@ Then (2026-11-21) K1 Neon Trails (`neon-trails`, D41), K2 Wing It (`wing-it`, D4
 Scissors (`rock-paper-scissors`, D43), K4 Sharpshooter (`sharpshooter`, D45), and the counter-intuitive
 pair K5 Spook Snatch (`spook-snatch`, D46) and K6 Hit, Pull, Twist (`hit-pull-twist`, D47). Then the
 arcade-classics wave: K7 Road Hop (`road-hop`, D48), K8 Brick Buster (`brick-buster`, D49), K9 Munch
-Maze (`munch-maze`, D50), K10 Sky Joust (`sky-joust`, D51) and K11 Bar Rush (`bar-rush`, D52). **66
-mini-games total.**
+Maze (`munch-maze`, D50), K10 Sky Joust (`sky-joust`, D51) and K11 Bar Rush (`bar-rush`, D52). Then
+(2026-11-27) K12 Pixel Putt (`pixel-putt`, D57). **67 mini-games total.**
 
 > **Difficulty curves (D40, 2026-11-21)**: about 26 games were retuned from linear or flat pacing to
 > non-linear ramps (the shared `easeIn` / `rampEase` / `rampExp` / `compound` helpers in
@@ -1072,6 +1072,21 @@ avatar. See `implementation-decisions.md` D22.
 - **Latency**: low — the bar rules are shared and integrated on a fixed grid; commands carry their
   press time and the server judges 150 ms behind, so the client predicts its own bar bit for bit.
 
+### K12. ✅ Pixel Putt — implemented (`pixel-putt`)
+- **Concept**: mini golf — one tricky hole per round, everyone on their own ball (rivals as ghost balls
+  in their colour), fewest strokes wins (D57).
+- **Type**: FFA, 1–12 (best 2–10) · **Input**: drag back and let go (mouse or finger); or ← → / A D
+  aim, ↑ ↓ / W S power, SPACE / ENTER putt · **Duration**: 90 s · **Banter**: 💥 · **Mobile-friendly**:
+  yes (the hole turns upright on a portrait phone)
+- **Rules**: one of three seeded holes — The Hairpin (par 3), The Volcano (par 3, the cup on a mound
+  inside a moat) and Pinball Alley (par 4). Walls bounce the ball, bumpers kick it, slopes and mounds
+  push it, sand brakes it, water costs a stroke and puts it back. Too fast over the cup lips out.
+  Out of strokes at par + 5 (DNF); the bell stops a rolling ball where it is.
+- **Win condition / Result**: sunk first, by strokes (`3 strokes`, `hole in one!`); then nearest the cup
+  around the walls (`DNF`).
+- **Latency**: none felt — the physics is shared and deterministic: your putt rolls the moment you
+  strike it and rivals' putts replay from the snapshot.
+
 ---
 
 ## Variety coverage
@@ -1079,12 +1094,12 @@ avatar. See `implementation-decisions.md` D22.
 | Axis | Covered by |
 |------|------------|
 | Reflexes / reaction | A1, A6, B1, E7, F5, F7, G2, G5, I3, K2, K6, K8, K10 |
-| Attention / focus (inhibition) | E1, E3, E4, G1, K5, K6, K11 |
+| Attention / focus (inhibition) | E1, E3, E4, G1, K5, K6, K11, K12 |
 | Speed / endurance | A2, A9, C1, F1, F2, G3, K11 |
 | Knowledge | A3, J1 |
 | Mental math | E2 |
 | Memory | A4, A11, E8 |
-| Precision / aim / timing | A5, A10, B2, E6, F2, F3, F4, F6, G4, I2, K4, K7, K8 |
+| Precision / aim / timing | A5, A10, B2, E6, F2, F3, F4, F6, G4, I2, K4, K7, K8, K12 |
 | Survival / dodging | A7, A8, B3, I1, I3, I5, K1, K2, K7, K9 |
 | Nerve / chance | D1, D3, E5, G1, G2, G3, G6, K3 |
 | Teamwork | C1, C2, C3 |
@@ -1094,7 +1109,7 @@ avatar. See `implementation-decisions.md` D22.
 
 | Format | Mini-games |
 |--------|-----------|
-| Individual (FFA) | A1–A11, D1–D3, E1–E6, E8–E10, F1–F7, G1–G5, I1–I6, J1, K1, K2, K4–K6, K7, K8, K9, K10, K11 |
+| Individual (FFA) | A1–A11, D1–D3, E1–E6, E8–E10, F1–F7, G1–G5, I1–I6, J1, K1, K2, K4–K6, K7, K8, K9, K10, K11, K12 |
 | Duel (1v1 / bracket) | B1, B2, B3, E7, G6, K3 |
 | Team | C1, C2, C3 |
 

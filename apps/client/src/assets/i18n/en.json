@@ -203,7 +203,9 @@
       "off": "off",
       "steps": "steps",
       "survivor": "survivor",
-      "crossed": "crossed"
+      "crossed": "crossed",
+      "holeInOne": "hole in one",
+      "strokes": "strokes"
     },
     "skip": {
       "button": "SKIP GAME",
@@ -630,6 +632,12 @@
         "blurb": "Four bars, a thirsty crowd: slide the drinks down to them, catch the empties coming back, and never let a glass smash.",
         "controls": "↑ ↓ / W S change bar · SPACE / ← / A serve · or tap a bar",
         "tagline": "Last orders are for quitters."
+      },
+      "pixel-putt": {
+        "name": "Pixel Putt",
+        "blurb": "One tricky hole of mini golf: bank off the walls, ride the slopes, dodge the sand and the water. Fewest strokes wins.",
+        "controls": "Drag back & let go · ← → / A D aim · ↑ ↓ / W S power · SPACE putt",
+        "tagline": "It’s all in the wrist. And the walls."
       }
     }
   },
@@ -1395,6 +1403,39 @@
         "I’LL GO ELSEWHERE",
         "MANAGER!",
         "UNBELIEVABLE"
+      ]
+    },
+    "pixelPutt": {
+      "hint": "Drag back and let go to putt (farther = harder) · ← → / A D aim · ↑ ↓ / W S power · SPACE / ENTER putt",
+      "hintShort": "Drag back and let go to putt",
+      "score": "STROKES {{n}}",
+      "hole": "{{name}} · PAR {{par}}",
+      "par": "PAR {{par}}",
+      "intro": "PAR {{par}} · fewest strokes wins",
+      "course": {
+        "hairpin": "THE HAIRPIN",
+        "volcano": "THE VOLCANO",
+        "pinball": "PINBALL ALLEY"
+      },
+      "power": "{{n}}%",
+      "splash": "SPLASH! +1",
+      "lipped": ["LIPPED OUT!", "SO CLOSE!", "RIMMED IT", "THE CUP SAID NO", "TOO HOT!", "ALMOST…"],
+      "holeInOne": "HOLE IN ONE!",
+      "eagle": "EAGLE!",
+      "birdie": "BIRDIE!",
+      "parScore": "PAR!",
+      "bogey": "BOGEY",
+      "doubleBogey": "DOUBLE BOGEY",
+      "over": "+{{n}}",
+      "strokes": "{{n}} strokes",
+      "outOfStrokes": "OUT OF STROKES",
+      "jabs": [
+        "Mini golf, maxi suffering.",
+        "You’ve met every wall personally.",
+        "The ball is fine. It’s you.",
+        "Have you considered bowling?",
+        "That was the scenic route.",
+        "Even the fish are laughing."
       ]
     }
   },

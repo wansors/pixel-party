@@ -35,6 +35,7 @@ import { Pang } from './pang'
 import { PixelBeat } from './pixelBeat'
 import { PixelDash } from './pixelDash'
 import { PixelHoops } from './pixelHoops'
+import { PixelPutt } from './pixelPutt'
 import { PixelRain } from './pixelRain'
 import { PixelSplit } from './pixelSplit'
 import { PixelWeight } from './pixelWeight'
@@ -133,6 +134,7 @@ const FACTORIES: Record<MiniGameId, () => MiniGame<unknown, unknown>> = {
   'munch-maze': () => new MunchMaze() as unknown as MiniGame<unknown, unknown>,
   'sky-joust': () => new SkyJoust() as unknown as MiniGame<unknown, unknown>,
   'bar-rush': () => new BarRush() as unknown as MiniGame<unknown, unknown>,
+  'pixel-putt': () => new PixelPutt() as unknown as MiniGame<unknown, unknown>,
 }
 
 export const MINIGAME_IDS: readonly MiniGameId[] = Object.keys(FACTORIES)

@@ -32,6 +32,8 @@ const STAT_WORDS: Readonly<Record<string, string>> = {
   steps: 'steps',
   survivor: 'survivor',
   crossed: 'crossed',
+  'hole in one': 'holeInOne',
+  strokes: 'strokes',
 }
 
 // One pass over the whole string (longest phrases first), so a translated word is never re-matched.

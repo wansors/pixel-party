@@ -206,7 +206,9 @@
       "off": "de error",
       "steps": "pasos",
       "survivor": "superviviente",
-      "crossed": "cruces"
+      "crossed": "cruces",
+      "holeInOne": "¡hoyo en uno",
+      "strokes": "golpes"
     },
     "skip": {
       "button": "SALTAR JUEGO",
@@ -633,6 +635,12 @@
         "blurb": "Cuatro barras y una clientela con sed: desliza las cañas hasta ellos, recoge las jarras vacías que vuelven y que no se te rompa ni un vaso.",
         "controls": "↑ ↓ / W S cambiar de barra · ESPACIO / ← / A servir · o toca una barra",
         "tagline": "Aquí no se cierra hasta que se vacía el barril."
+      },
+      "pixel-putt": {
+        "name": "¡Al Hoyo!",
+        "blurb": "Un hoyo de minigolf con muy mala leche: rebota en las paredes, aprovecha las cuestas y esquiva la arena y el agua. Gana quien la meta en menos golpes.",
+        "controls": "Arrastra atrás y suelta · ← → / A D apuntar · ↑ ↓ / W S fuerza · ESPACIO golpear",
+        "tagline": "Todo está en la muñeca. Y en las paredes."
       }
     }
   },
@@ -1418,6 +1426,46 @@
         "ME VOY AL DE ENFRENTE",
         "¡QUE VENGA EL ENCARGADO!",
         "¡ESTO ES UN CACHONDEO!"
+      ]
+    },
+    "pixelPutt": {
+      "hint": "Arrastra hacia atrás y suelta para golpear (más lejos = más fuerte) · ← → / A D apuntar · ↑ ↓ / W S fuerza · ESPACIO / ENTER golpear",
+      "hintShort": "Arrastra hacia atrás y suelta para golpear",
+      "score": "GOLPES {{n}}",
+      "hole": "{{name}} · PAR {{par}}",
+      "par": "PAR {{par}}",
+      "intro": "PAR {{par}} · gana quien dé menos golpes",
+      "course": {
+        "hairpin": "LA HORQUILLA",
+        "volcano": "EL VOLCÁN",
+        "pinball": "EL PINBALL"
+      },
+      "power": "{{n}}%",
+      "splash": "¡AL AGUA! +1",
+      "lipped": [
+        "¡LA HA ESCUPIDO!",
+        "¡POR LOS PELOS!",
+        "¡CASI!",
+        "EL HOYO DICE QUE NO",
+        "¡TE HAS PASADO!",
+        "¡UY, UY, UY!"
+      ],
+      "holeInOne": "¡HOYO EN UNO!",
+      "eagle": "¡EAGLE!",
+      "birdie": "¡BIRDIE!",
+      "parScore": "¡PAR!",
+      "bogey": "BOGEY",
+      "doubleBogey": "DOBLE BOGEY",
+      "over": "+{{n}}",
+      "strokes": "{{n}} golpes",
+      "outOfStrokes": "¡SIN GOLPES!",
+      "jabs": [
+        "Minigolf, maxisufrimiento.",
+        "Has saludado a todas las paredes, una a una.",
+        "La bola está bien. El problema eres tú.",
+        "¿Has probado con la petanca?",
+        "Te has hecho la ruta turística, ¿eh?",
+        "Hasta los peces se están partiendo de risa."
       ]
     }
   },

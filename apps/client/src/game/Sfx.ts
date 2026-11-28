@@ -335,6 +335,20 @@ export class Sfx {
     this.tone(330 + pitch * 440, 70, { type: 'square', gain: 0.16 })
   }
 
+  // A putter striking a golf ball: a short wooden tock, harder with the power (0..1).
+  putt(power = 0.5): void {
+    this.noise(25, { filter: 'bandpass', freq: 3200, q: 2, gain: 0.1 + 0.16 * power })
+    this.tone(700 + 280 * power, 45, { type: 'triangle', slideTo: 420, gain: 0.18 + 0.12 * power })
+  }
+
+  // A golf ball dropping into the cup: a rattle round the rim, then the plop at the bottom.
+  cup(): void {
+    this.tone(1500, 30, { gain: 0.09 })
+    this.tone(1250, 30, { delayMs: 70, gain: 0.09 })
+    this.tone(1050, 30, { delayMs: 125, gain: 0.07 })
+    this.tone(260, 160, { type: 'triangle', slideTo: 110, delayMs: 170, gain: 0.32 })
+  }
+
   // Glass giving way: a bright crack and a tinkle of shards.
   shatter(): void {
     this.noise(260, { filter: 'highpass', freq: 3500, freqTo: 1800, gain: 0.26 })

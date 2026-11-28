@@ -800,6 +800,18 @@ export const MINIGAMES: readonly MiniGameMeta[] = [
     axes: ['speed', 'focus'],
   },
   {
+    id: 'pixel-putt',
+    name: 'Pixel Putt',
+    format: 'ffa',
+    players: { min: 1, max: 12, best: [2, 10] },
+    realtime: true,
+    mobileFriendly: true,
+    durationSec: 90,
+    blurb:
+      'One tricky hole of mini golf: bank off the walls, ride the slopes, dodge the sand and the water. Fewest strokes wins.',
+    axes: ['precision', 'focus'],
+  },
+  {
     id: 'marbles-duel',
     name: 'Marbles Duel',
     format: 'duel',

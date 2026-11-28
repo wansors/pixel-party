@@ -25,6 +25,8 @@ const BY_GAME: Partial<Record<MiniGameId, RoundMusic>> = {
   'maze-sprint': 'think',
   'sink-the-fleet': 'think',
   'fleet-battle': 'think',
+  // A calm, careful putt: no action beat (D57).
+  'pixel-putt': 'think',
 }
 
 // Explicit choice first; otherwise from the game's skill axes: brainy games think, nerve games are
