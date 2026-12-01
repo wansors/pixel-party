@@ -824,6 +824,18 @@ export const MINIGAMES: readonly MiniGameMeta[] = [
     axes: ['speed', 'focus'],
   },
   {
+    id: 'clay-spin',
+    name: 'Clay Spin',
+    format: 'ffa',
+    players: { min: 1, max: 12, best: [2, 12] },
+    realtime: true,
+    mobileFriendly: true,
+    durationSec: 60,
+    blurb:
+      'Throw a pot on the wheel and copy the model: work the pedal, press the clay in or pull it out. Too slow, too fast or too thin and it all comes down.',
+    axes: ['precision', 'focus'],
+  },
+  {
     id: 'marbles-duel',
     name: 'Marbles Duel',
     format: 'duel',

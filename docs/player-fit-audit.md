@@ -106,6 +106,7 @@
 | `bar-rush` | 1–12 | 2–12 | OK (added 2026-11-21, D52) | Everyone tends their own bar against the same crowd, so the headcount only fills the score strip (3 rows on a phone). |
 | `pixel-putt` | 1–12 | 2–10 | OK (added 2026-11-27, D57) | Everyone plays their own ball on the same hole (no collisions), so the headcount only adds ghost balls and fills the score strip (one row at 1080p with 12). Past ~10 the ghost balls crowd the tee early on. |
 | `burrito-rush` | 1–12 | 2–12 | OK (added 2026-11-27, D58) | Everyone runs their own kitchen against the same queue, so the headcount only fills the score strip (one row at 1080p with 12, three on a phone). |
+| `clay-spin` | 1–12 | 2–12 | OK (added 2026-11-29, D61) | Everyone throws their own piece against the same model, so the headcount only fills the shelf of pieces (two rows of six with 12, on a phone too). |
 
 ### Racing & athletics
 

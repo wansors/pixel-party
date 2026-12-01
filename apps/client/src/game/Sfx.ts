@@ -361,6 +361,25 @@ export class Sfx {
     this.tone(2637, 160, { type: 'sine', delayMs: 10, gain: 0.07 })
   }
 
+  // Wet clay squeezed under the hand: a soft, muffled squelch (`power` 0..1).
+  squish(power = 1): void {
+    this.noise(150, {
+      filter: 'lowpass',
+      freq: 700 + 500 * power,
+      freqTo: 260,
+      q: 2.4,
+      gain: 0.06 + 0.1 * power,
+      attackMs: 25,
+    })
+  }
+
+  // A piece of wet clay slumping onto the wheel: a heavy, wet thud.
+  splat(): void {
+    this.tone(150, 280, { type: 'triangle', slideTo: 48, gain: 0.34 })
+    this.noise(340, { filter: 'lowpass', freq: 1500, freqTo: 110, q: 1.4, gain: 0.32 })
+    this.noise(200, { filter: 'bandpass', freq: 620, q: 3, delayMs: 70, gain: 0.14 })
+  }
+
   // Glass giving way: a bright crack and a tinkle of shards.
   shatter(): void {
     this.noise(260, { filter: 'highpass', freq: 3500, freqTo: 1800, gain: 0.26 })

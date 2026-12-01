@@ -212,7 +212,8 @@
       "survivor": "survivor",
       "crossed": "crossed",
       "holeInOne": "hole in one",
-      "strokes": "strokes"
+      "strokes": "strokes",
+      "broken": "broken"
     },
     "skip": {
       "button": "SKIP GAME",
@@ -651,6 +652,12 @@
         "blurb": "Run the burrito counter: grill the fillings without burning them, add the toppings each order wants and serve it fast. The queue never stops.",
         "controls": "1 2 3 grill · Q W E take off · A S D F toppings · SPACE serve · X bin",
         "tagline": "Hot, fast, and only slightly on fire."
+      },
+      "clay-spin": {
+        "name": "Clay Spin",
+        "blurb": "Throw a pot on the wheel and copy the model: work the pedal, press the clay in or pull it out. Too slow, too fast or too thin and it all comes down.",
+        "controls": "Q E / 0-9 wheel · ↑ ↓ / W S hand · ← → / A D press in / out · ENTER fire",
+        "tagline": "Steady hands, a spinning wheel and zero romance."
       }
     }
   },
@@ -1484,6 +1491,48 @@
         "ONE STAR!",
         "FORGET IT!"
       ]
+    },
+    "claySpin": {
+      "hint": "Q E / 0-9 wheel speed · ↑ ↓ / W S hand · ← / A press in · → / D pull out · ENTER ×2 fire",
+      "hintShort": "Spin the wheel · drag the piece or the rail · hold IN / OUT",
+      "ready": "GET READY!",
+      "readySub": "Copy the model — and don’t let it collapse!",
+      "model": "MODEL",
+      "models": {
+        "vase": "VASE",
+        "bowl": "BOWL",
+        "bottle": "BOTTLE",
+        "amphora": "AMPHORA",
+        "goblet": "GOBLET",
+        "hourglass": "HOURGLASS"
+      },
+      "match": "{{n}}%",
+      "score": "★ {{n}}%",
+      "wrecks": "BROKEN: {{n}}",
+      "wheel": "WHEEL",
+      "hand": "HAND",
+      "rpm": "{{n}} RPM",
+      "wobble": "WOBBLE",
+      "in": "◀ IN",
+      "out": "OUT ▶",
+      "fire": "FIRE IT",
+      "sure": "SURE?",
+      "startWheel": "SPIN THE WHEEL! E / 1-9",
+      "tooSlow": "TOO SLOW!",
+      "tooFast": "TOO FAST!",
+      "thin": "TOO THIN!",
+      "overhang": "IT’S SAGGING!",
+      "fired": "FIRED! {{n}}%",
+      "collapsed": [
+        "SPLAT!",
+        "IT’S MUD NOW",
+        "ABSTRACT ART",
+        "MODERN SCULPTURE",
+        "BACK TO DIRT",
+        "AN ASHTRAY, MAYBE?",
+        "GRAVITY WINS"
+      ],
+      "startWheelShort": "SPIN THE WHEEL!"
     }
   },
   "settings": {

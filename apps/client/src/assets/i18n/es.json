@@ -215,7 +215,8 @@
       "survivor": "superviviente",
       "crossed": "cruces",
       "holeInOne": "¡hoyo en uno",
-      "strokes": "golpes"
+      "strokes": "golpes",
+      "broken": "rotas"
     },
     "skip": {
       "button": "SALTAR JUEGO",
@@ -654,6 +655,12 @@
         "blurb": "Lleva el puesto de burritos: haz los rellenos a la plancha sin que se quemen, ponles los toppings que pide cada cliente y sirve rápido. La cola no para.",
         "controls": "1 2 3 plancha · Q W E retirar · A S D F toppings · ESPACIO servir · X basura",
         "tagline": "Rápido, caliente y solo un poquito chamuscado."
+      },
+      "clay-spin": {
+        "name": "Manos al Barro",
+        "blurb": "Modela una vasija en el torno y clava el modelo: dale al pedal, aprieta el barro hacia dentro o ábrelo hacia fuera. Muy lento, muy rápido o muy fino… y se te viene abajo.",
+        "controls": "Q E / 0-9 torno · ↑ ↓ / W S mano · ← → / A D dentro / fuera · INTRO al horno",
+        "tagline": "Pulso firme, torno a tope y cero romanticismo."
       }
     }
   },
@@ -1521,6 +1528,48 @@
         "¡UNA ESTRELLA!",
         "¡PASO DE ESPERAR!"
       ]
+    },
+    "claySpin": {
+      "hint": "Q E / 0-9 velocidad del torno · ↑ ↓ / W S mano · ← / A apretar · → / D abrir · INTRO ×2 al horno",
+      "hintShort": "Arranca el torno · arrastra la pieza o la guía · mantén DENTRO / FUERA",
+      "ready": "¡PREPARADOS!",
+      "readySub": "Copia el modelo… ¡y que no se te desmorone!",
+      "model": "MODELO",
+      "models": {
+        "vase": "JARRÓN",
+        "bowl": "CUENCO",
+        "bottle": "BOTELLA",
+        "amphora": "ÁNFORA",
+        "goblet": "CÁLIZ",
+        "hourglass": "DIÁBOLO"
+      },
+      "match": "{{n}}%",
+      "score": "★ {{n}}%",
+      "wrecks": "ROTAS: {{n}}",
+      "wheel": "TORNO",
+      "hand": "MANO",
+      "rpm": "{{n}} RPM",
+      "wobble": "TEMBLEQUE",
+      "in": "◀ DENTRO",
+      "out": "FUERA ▶",
+      "fire": "AL HORNO",
+      "sure": "¿SEGURO?",
+      "startWheel": "¡ARRANCA EL TORNO! E / 1-9",
+      "tooSlow": "¡MÁS CAÑA!",
+      "tooFast": "¡FRENA, FRENA!",
+      "thin": "¡MUY FINO!",
+      "overhang": "¡SE TE VENCE!",
+      "fired": "¡AL HORNO! {{n}}%",
+      "collapsed": [
+        "¡CHOF!",
+        "AHORA ES BARRO",
+        "ARTE ABSTRACTO",
+        "ESCULTURA MODERNA",
+        "¿UN CENICERO?",
+        "PICASSO LO FIRMA",
+        "LA GRAVEDAD GANA"
+      ],
+      "startWheelShort": "¡ARRANCA EL TORNO!"
     }
   },
   "settings": {

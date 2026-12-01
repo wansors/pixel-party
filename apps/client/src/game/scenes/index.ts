@@ -10,6 +10,7 @@ import { BubblePopScene } from './BubblePopScene'
 import { BugSmashScene } from './BugSmashScene'
 import { BurritoRushScene } from './BurritoRushScene'
 import { ButtonMasherScene } from './ButtonMasherScene'
+import { ClaySpinScene } from './ClaySpinScene'
 import { ColorTrapScene } from './ColorTrapScene'
 import { Dash100mScene } from './Dash100mScene'
 import { FleetBattleScene } from './FleetBattleScene'
@@ -138,6 +139,7 @@ export const SCENES: Readonly<Record<string, SceneCtor>> = {
   'bar-rush': BarRushScene,
   'pixel-putt': PixelPuttScene,
   'burrito-rush': BurritoRushScene,
+  'clay-spin': ClaySpinScene,
   'tug-of-war': TugOfWarScene,
   'bomb-relay': BombRelayScene,
   'fleet-battle': FleetBattleScene,

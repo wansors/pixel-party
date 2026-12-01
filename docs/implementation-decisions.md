@@ -1744,3 +1744,53 @@ misses — each would be speculative or gated, and the project rule is "nothing 
     time.
 - **Revert**: `PixelWeightScene.ts` (the hold, `emptyScale`, the `canGuess` check, `atIndex`) and the
   catalog's `durationSec`.
+
+### D61 — Clay Spin: throw a pot, copy the model, don't let it collapse — DONE
+
+- **Date**: 2026-11-29. **Context**: the owner: "a pottery-wheel mini-game, scored on how close you got
+  to the model you were trying to make. You control the wheel's speed and the pressure in and out, and if
+  you do it badly the piece is destroyed". Nothing in the catalog was about shaping something.
+- **What**: `clay-spin`, FFA, 1–12 (best 2–12), 60 s, mobile-friendly, `think` music.
+  - The piece is a profile of 20 radii, bottom to top (the pot is round, so one side is all there is),
+    in ten-thousandths of the wheel's reach. Everyone starts on the same rounded lump and copies the
+    same seeded model: vase, bowl, bottle, amphora, goblet or hourglass (a Catmull-Rom curve through a
+    few points, `clayTarget`).
+  - Controls are a state, not presses: the pedal (the speed the wheel eases toward, 0 → full in
+    ~0.8 s), the hand's aim (it travels there, bottom → top in ~1.1 s) and the push (in, nothing, out).
+    The pressure builds up in ~0.3 s and lets go fast. A row under the hand moves at
+    `pressure × speed` (smooth falloff over ±2.4 rows), so a faster wheel shapes faster — and your
+    hands drag the wheel 200 below the pedal while they press.
+  - The clay strains when it's handled badly and relaxes when it isn't: pressing below 30 % speed
+    tears it, spinning above 80 % flings it (much faster while pressing), a wall under 12 % of the
+    reach or a row wider than the one below by more than 16 % sags. Full strain: the piece collapses,
+    the wheel stops, your hands come off, and a fresh lump lands 1.8 s later (`1 broken` in the stats).
+    The scene names the cause where it happens (TOO SLOW / TOO FAST by the gauge, TOO THIN / IT'S
+    SAGGING on the row, blinking red) and the wobble meter fills; the pot shakes and cracks first.
+  - Match = 1 − Σ|r − model| / Σ|lump − model| (floored at 0): the lump scores 0 %, the model 100 %.
+    FIRE (ENTER twice, or the button twice) locks the piece in and glazes it in your colour; the bell
+    fires what's left. The round ends early once every piece is fired. Ranked by match, then fewer
+    broken pieces.
+  - Netcode like Burrito Rush (D58): the wheel moves in fixed 20 ms steps with integer state
+    (`wheelRun` in `@pp/shared`, plain arithmetic only, so V8 and JavaScriptCore agree); commands carry
+    their press time and the server judges 150 ms behind, so the client predicts its own wheel and
+    eases between steps.
+  - Screen: the turning piece (shaded bands, specks running round, a wet band under the hand), the
+    model as dots up both sides that turn green where you're on it, your glove outside (pressing in) or
+    inside (pulling out), the speed gauge with its green band and the pedal mark, the hand rail, the
+    wobble meter, the model card in porcelain with your match, IN / OUT / FIRE buttons, and a shelf with
+    everyone's piece (glazed once fired, mud while it's down). Keys: Q E / 0-9 pedal, ↑ ↓ / W S hand,
+    ← / A in, → / D out, ENTER fire; or drag the gauge, the piece or the rail and hold IN / OUT (two
+    thumbs on a phone). Two new `Sfx` voices: `squish` (wet clay under the hand) and `splat` (a collapse).
+  - Bot simulations (the six models; a potter that works on the row furthest from the model and never
+    looks at the wobble meter): fixing rows to within 3 % it ends at 86–93 % in 20–45 s but breaks a
+    piece now and then (the bottle's thin neck, a bowl's or goblet's flaring rim); within 5–7 % it
+    fires at 76–88 % in 9–25 s; at full pedal it breaks three or four pieces. The first overhang limit
+    (12 % per row, sharper strain) collapsed most bowls and goblets for that potter, so it's 16 % and
+    gentler.
+- **Tests**: `claySpin.test.ts` (the models' shape, the match scale, speed and hand easing, in / out
+  shaping and its falloff, faster wheel shapes faster, the pressure ramp, the drag, tearing / overspin /
+  thin / overhang collapses and the fresh lump, relaxing, FIRE, the seeded model, commands before GO /
+  unknown / empty / clamped, behind-real-time judging, ranking and stats, early finish and leavers, the
+  snapshot copy). Bot `bots/clay-spin.ts`.
+- **Revert**: the four files, the registry / catalog / scene-map / music-mood / stat-word / i18n entries,
+  the two `Sfx` voices, the bot and the thumbnail.

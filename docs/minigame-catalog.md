@@ -66,7 +66,7 @@ Scissors (`rock-paper-scissors`, D43), K4 Sharpshooter (`sharpshooter`, D45), an
 pair K5 Spook Snatch (`spook-snatch`, D46) and K6 Hit, Pull, Twist (`hit-pull-twist`, D47). Then the
 arcade-classics wave: K7 Road Hop (`road-hop`, D48), K8 Brick Buster (`brick-buster`, D49), K9 Munch
 Maze (`munch-maze`, D50), K10 Sky Joust (`sky-joust`, D51) and K11 Bar Rush (`bar-rush`, D52). Then
-(2026-11-27) K12 Pixel Putt (`pixel-putt`, D57) and K13 Burrito Rush (`burrito-rush`, D58). **68
+(2026-11-27) K12 Pixel Putt (`pixel-putt`, D57) and K13 Burrito Rush (`burrito-rush`, D58), then (2026-11-29) K14 Clay Spin (`clay-spin`, D61). **69
 mini-games total.**
 
 > **Difficulty curves (D40, 2026-11-21)**: about 26 games were retuned from linear or flat pacing to
@@ -1104,6 +1104,25 @@ avatar. See `implementation-decisions.md` D22.
 - **Latency**: low — the kitchen rules are shared and event-timed in whole ms; commands carry their
   press time and the server judges 150 ms behind, so the client predicts its own kitchen exactly.
 
+### K14. ✅ Clay Spin — implemented (`clay-spin`)
+- **Concept**: a potter's wheel — throw a pot and copy the model; handle the clay badly and the piece
+  comes down (D61).
+- **Type**: FFA, 1–12 (best 2–12) · **Input**: Q E / 0-9 wheel speed, ↑ ↓ / W S hand, ← → / A D press
+  in / pull out, ENTER twice to fire; or drag the gauge / the piece / the rail and hold IN / OUT ·
+  **Duration**: 60 s (or until every piece is fired) · **Banter**: 💥 · **Mobile-friendly**: yes
+- **Rules**: everyone gets a lump on their own wheel and the same seeded model (vase, bowl, bottle,
+  amphora, goblet, hourglass) as a dotted outline. The pedal sets the wheel's speed; the hand moves up
+  and down the piece and presses in (narrower) or out (wider) — the faster the wheel, the faster the
+  clay moves, and your hands drag it down. Pressing with the wheel too slow tears the clay, spinning too
+  fast flings it off, a wall too thin or a rim overhanging the row below sags: the wobble meter fills
+  and the piece collapses — a fresh lump lands 1.8 s later. FIRE (twice) locks your piece in; the bell
+  fires the rest.
+- **Win condition / Result**: closest to the model (`87%`, the lump is 0 %, the model 100 %); fewer
+  broken pieces break ties (`87% · 1 broken`).
+- **Latency**: none felt — the wheel moves in fixed 20 ms steps with integer state in `@pp/shared`;
+  commands carry their press time and the server judges 150 ms behind, so the client predicts its own
+  wheel exactly.
+
 ---
 
 ## Variety coverage
@@ -1111,12 +1130,12 @@ avatar. See `implementation-decisions.md` D22.
 | Axis | Covered by |
 |------|------------|
 | Reflexes / reaction | A1, A6, B1, E7, F5, F7, G2, G5, I3, K2, K6, K8, K10 |
-| Attention / focus (inhibition) | E1, E3, E4, G1, K5, K6, K11, K12, K13 |
+| Attention / focus (inhibition) | E1, E3, E4, G1, K5, K6, K11, K12, K13, K14 |
 | Speed / endurance | A2, A9, C1, F1, F2, G3, K11, K13 |
 | Knowledge | A3, J1 |
 | Mental math | E2 |
 | Memory | A4, A11, E8 |
-| Precision / aim / timing | A5, A10, B2, E6, F2, F3, F4, F6, G4, I2, K4, K7, K8, K12 |
+| Precision / aim / timing | A5, A10, B2, E6, F2, F3, F4, F6, G4, I2, K4, K7, K8, K12, K14 |
 | Survival / dodging | A7, A8, B3, I1, I3, I5, K1, K2, K7, K9 |
 | Nerve / chance | D1, D3, E5, G1, G2, G3, G6, K3 |
 | Teamwork | C1, C2, C3 |
@@ -1126,7 +1145,7 @@ avatar. See `implementation-decisions.md` D22.
 
 | Format | Mini-games |
 |--------|-----------|
-| Individual (FFA) | A1–A11, D1–D3, E1–E6, E8–E10, F1–F7, G1–G5, I1–I6, J1, K1, K2, K4–K6, K7, K8, K9, K10, K11, K12, K13 |
+| Individual (FFA) | A1–A11, D1–D3, E1–E6, E8–E10, F1–F7, G1–G5, I1–I6, J1, K1, K2, K4–K6, K7, K8, K9, K10, K11, K12, K13, K14 |
 | Duel (1v1 / bracket) | B1, B2, B3, E7, G6, K3 |
 | Team | C1, C2, C3 |
 
