@@ -44,7 +44,7 @@ whoever accumulated the most points.
 
 ## Running locally
 
-Requires [Bun](https://bun.sh) (1.3+). Install once from the repo root:
+Requires [Bun](https://bun.sh) (1.5+). Install once from the repo root:
 
 ```bash
 bun install
@@ -110,8 +110,8 @@ work on the game, and use party mode to play.
 ```bash
 bun run lint            # Biome
 bun run lint:determinism # domain purity gate (no Math.random / Date.now in domain/)
-bun run typecheck       # tsc --noEmit across server, shared, client
-bun run test            # server + shared (bun test)
+bun run typecheck       # bun check across server, shared, client
+bun run test            # server + shared (bun test --parallel)
 bun run test:client     # client specs (Vitest, needs Node)
 bun run build:client    # production Angular build
 bun audit               # dependency advisories

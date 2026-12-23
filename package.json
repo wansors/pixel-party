@@ -18,7 +18,7 @@
     "lint:fix": "biome check --write .",
     "lint:determinism": "bash scripts/check-determinism.sh",
     "format": "biome format --write .",
-    "typecheck": "tsc --noEmit -p apps/server/tsconfig.test.json && tsc --noEmit -p packages/shared && tsc --noEmit -p apps/client/tsconfig.app.json",
+    "typecheck": "bun check -p apps/server/tsconfig.test.json && bun check -p packages/shared && bun check -p apps/client/tsconfig.app.json",
     "test": "bash scripts/test-server.sh",
     "test:client": "bun run --filter client test -- --watch=false"
   },

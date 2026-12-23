@@ -6,7 +6,7 @@ description: Run Pixel Party's full quality gate — Biome lint, the domain dete
 # Verify everything (the CI gate, locally)
 
 ## 0. Bun on the PATH
-The repo needs **Bun ≥ 1.3** (`bun --version`). If it's missing and you may not install system-wide,
+The repo needs **Bun ≥ 1.5** (`bun --version`). If it's missing and you may not install system-wide,
 drop the official binary somewhere private and put it on the PATH for this shell only:
 ```bash
 BUNDIR="${TMPDIR:-/tmp}/pp-bun"; mkdir -p "$BUNDIR" && cd "$BUNDIR"
@@ -21,8 +21,8 @@ client specs, see below.)
 ```bash
 bun run lint              # Biome (format + lint); `bun run lint:fix` / `bunx biome check --write <files>`
 bun run lint:determinism  # no Math.random / Date.now under apps/server/src/domain
-bun run typecheck         # server (incl. tests), shared, client
-bun run test              # server + shared suites (bun test, grouped by scripts/test-server.sh)
+bun run typecheck         # bun check: server (incl. tests), shared, client
+bun run test              # server + shared suites (scripts/test-server.sh: bun test --parallel)
 bun run build:client      # Angular production build — the ONLY check that type-checks templates
 ```
 Client specs (Vitest through Angular's unit-test builder, jsdom — no browser), as CI runs them, and
@@ -41,7 +41,7 @@ export PATH="${TMPDIR:-/tmp}/node-$V-linux-x64/bin:$PATH"
 ```
 
 ## Notes
-- `tsc` does **not** type-check Angular templates; a template error only shows up in
+- `bun check` does **not** type-check Angular templates; a template error only shows up in
   `bun run build:client` or in the running dev server's output. Always run the build after template
   changes.
 - The Angular dev server sometimes caches "Could not find stylesheet" for a component whose `.scss`

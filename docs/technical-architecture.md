@@ -17,7 +17,7 @@ domain changes (rooms / sessions / mini-games / scoring instead of an MMORPG wor
 | Layer | Technology |
 |-------|-----------|
 | Runtime | **Bun** (workspaces monorepo) |
-| Language | **TypeScript** (ESNext, `strict`, `noEmit` — tsc is type-checker only) |
+| Language | **TypeScript** (ESNext, `strict`, `noEmit`; type-checked by `bun check`, the client also by the Angular build) |
 | Server | Bun process, **hexagonal** (domain / application / infrastructure) |
 | Real-time transport | **Bun-native WebSockets** (`Bun.serve`) with topic pub/sub — no ws, no socket.io |
 | Wire validation | **Hand-written** discriminated-union types + shape validator — **no Zod** |
@@ -352,10 +352,13 @@ wire types in `@pp/shared`, one scene + its `SCENES` entry, one `MINIGAMES` cata
 
 - **Biome** (`biome.json`): 2-space indent, line width 100, single quotes, semicolons as-needed,
   `recommended` lint. `bun run lint` / `lint:fix` / `format`.
-- **TypeScript**: `strict`, `noImplicitReturns`, `noEmit`; `typecheck` runs `tsc --noEmit` per package.
-- **Tests**: `bun test` for server/shared (colocated `*.test.ts` and/or `apps/server/test/`), a
-  `scripts/test-server.sh` splitting WS-handshake suites from the rest (avoids WS resource exhaustion
-  and Phaser-under-Bun `window is not defined`). Client specs `*.spec.ts` run on Vitest (jsdom, no
+- **TypeScript**: `strict`, `noImplicitReturns`, `noEmit`; `typecheck` runs `bun check` per
+  package (TypeScript 7.1, built into Bun 1.5+). The Angular build checks the client again, templates
+  included, with the TypeScript 6.0 that Angular requires.
+- **Tests**: `bun test` for server/shared (colocated `*.test.ts` and/or `apps/server/test/`), run by
+  `scripts/test-server.sh` in one `bun test --parallel` (a fresh global and `process.env` per file, so
+  the WS suites need no process of their own), path-scoped to avoid Phaser-under-Bun `window is not
+  defined`. Client specs `*.spec.ts` run on Vitest (jsdom, no
   browser) through Angular's `@angular/build:unit-test` builder; Phaser is stubbed in specs.
 - **Determinism gate**: `scripts/check-determinism.sh` greps `apps/server/src/domain/` for
   `Math.random | Date.now | performance.now` and fails the build if found — the mini-game domain must be

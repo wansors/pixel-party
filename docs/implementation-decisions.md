@@ -1794,3 +1794,27 @@ misses — each would be speculative or gated, and the project rule is "nothing 
   snapshot copy). Bot `bots/clay-spin.ts`.
 - **Revert**: the four files, the registry / catalog / scene-map / music-mood / stat-word / i18n entries,
   the two `Sfx` voices, the bot and the thumbnail.
+
+### D62 — Bun 1.5: `bun check`, parallel tests, and Angular 22.3 for the patched Vite — DONE
+
+- **Date**: 2026-12-23. **Context**: the owner asked for Bun 1.5 and for the time it saves. The upgrade
+  alone saves little; two options that have to be switched on save most of it.
+- **What**:
+  - The image is built and run on **Bun 1.5.0**; `@types/bun` follows.
+  - `bun run typecheck` runs **`bun check`** instead of `tsc`: ~12 s → **0.4 s**. Ten type errors planted
+    across server, tests, shared and client were reported by both, with the same codes and positions. It
+    is TypeScript 7.1; the Angular build still checks the client with 6.0.
+  - `scripts/test-server.sh` is one **`bun test --parallel`** run instead of one process for the plain
+    suites plus one per WS suite: 4.9 s → **2.2 s** on 8 cores. 33 runs in a row passed, 8 of them on
+    2 cores.
+  - Working on the repo now needs **Bun 1.5+** (was 1.3+).
+  - **Angular 22.2 → 22.3**, which brings Vite 8.3.0 → 8.3.8: a Vite dev server exposed to the network
+    allowed remote code execution (GHSA-p4f5-76q4-ffq7), and `bun run dev` listens on `0.0.0.0`. Party
+    mode and the image never run Vite.
+- **Measured, 1.4.5 → 1.5.0** (same machine): server start 87 → 49 ms, resident memory 42 → 33 MB, average
+  tick cost over the 69 games −12 %; lint, the client build and the client specs no faster. The image
+  grows from 202 to 262 MB, because the Bun binary itself is bigger.
+- **Not done**: `bun compile` (ahead-of-time machine code; the server starts in 26 ms). It is experimental
+  and only builds for the platform it runs on, and the image is multi-arch.
+- **Revert**: the `Dockerfile` pin, the `typecheck` script, `scripts/test-server.sh`, and the `@angular/*`
+  ranges with `bun.lock`.

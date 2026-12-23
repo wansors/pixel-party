@@ -291,10 +291,11 @@ seeded variants of the same content, because snapshots are broadcast to the whol
 
 Everything was upgraded before the public beta, so the launch is tested on the stack it ships with
 (D35).
-- [x] Bun 1.4.2 is the latest release; CI installs `latest`, and the README asks for 1.3+. Since
-      2026-11-28 the image is built and run on **Bun 1.4.5** (the `Dockerfile` pin and `@types/bun`).
+- [x] Bun 1.4.2 is the latest release; CI installs `latest`, and the README asked for 1.3+. Since
+      2026-12-23 the image is built and run on **Bun 1.5.0** (the `Dockerfile` pin and `@types/bun`;
+      1.4.5 before that), and working on the repo needs Bun 1.5+ (`bun check`, D62).
 - [x] **Angular 20 → 22.2** (one major at a time, with the official migrations), **TypeScript 6.0**
-      and **zone.js 0.16**.
+      and **zone.js 0.16**. Angular 22.3 since 2026-12-23, for its patched Vite (D62).
 - [x] **Phaser 3.90 → 4.2**: masks became Mask filters, render textures need `render()`, the
       hit-flash tint uses the new tint modes. All 55 games swept at 1920x1080 with 12 players.
 - [x] **Biome 1.9 → 2.5**: config migrated (keeping the recommended rules), imports sorted, and the
@@ -305,7 +306,8 @@ Everything was upgraded before the public beta, so the launch is tested on the s
 - [x] rxjs 7.8.2, tslib 2.8.1, Transloco 8.4.0, GitHub Actions `checkout@v7`. `bun audit`: **0**
       advisories; `braces` left with Karma.
 - [ ] *Blocked*: **TypeScript 7** (the native compiler) waits until Angular supports it; Angular 22.2
-      requires `>=6.0 <6.1`.
+      requires `>=6.0 <6.1`. Only the Angular build is held back: `bun run typecheck` already uses
+      7.1 through `bun check` (D62).
 
 ## How this backlog works
 
